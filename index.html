@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobTrack | Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mediaquery.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">J</span>
+                <h2>JobTrack</h2>
+            </div>
+
+            <p class="header-text">Manage your career journey</p>
+        </header>
+
+        <main>
+            <section class="welcome-section">
+                <div>
+                    <p class="greeting">YOUR CAREER DASHBOARD</p>
+                    <h1>Job Applications</h1>
+                    <p class="welcome-text">Keep track of every opportunity.</p>
+                </div>
+
+                <button class="add-btn" id="addApplicationBtn">
+                    + Add Application
+                </button>
+            </section>
+
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <p>Total Applications</p>
+                    <h2 id="totalApplications">0</h2>
+                    <span>All applications</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Applied</p>
+                    <h2 id="appliedCount">0</h2>
+                    <span>Awaiting response</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Interviews</p>
+                    <h2 id="interviewCount">0</h2>
+                    <span>Interview stage</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Offers</p>
+                    <h2 id="offerCount">0</h2>
+                    <span>Offers received</span>
+                </div>
+
+            </section>
+
+            <section class="applications-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Applications</h2>
+                        <p>View and manage your job applications.</p>
+                    </div>
+                </div>
+
+                <div class="application-controls">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search company or job title..."
+                    >
+
+                    <select id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <select id="sort-filter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+
+                <div class="applications-container" id="applicationsContainer">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">📋</div>
+                        <h3>No applications yet</h3>
+                        <p>Start tracking your job applications by adding one.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+    </div>
+
+    <!-- Application Form Modal -->
+    <div class="modal" id="applicationModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Add Application</h2>
+                    <p>Enter the details of your job application.</p>
+                </div>
+
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+
+            <form id="applicationForm">
+
+                <div class="form-group">
+                    <label for="companyInput">Company Name</label>
+                    <input type="text" id="companyInput" placeholder="e.g. Google" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobTitleInput">Job Title</label>
+                    <input type="text" id="jobTitleInput" placeholder="e.g. Frontend Developer" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="locationInput">Location</label>
+                    <input type="text" id="locationInput" placeholder="e.g. Remote / Lagos">
+                </div>
+
+                <div class="form-group">
+                    <label for="dateInput">Application Date</label>
+                    <input type="date" id="dateInput" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="statusInput">Application Status</label>
+                    <select id="statusInput" required>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn" id="saveApplicationBtn">Save Application</button>
+
+            </form>
+
+        </div>
+
+    </div>
+<div id="notification"></div>
+    <script src="script.js"></script>
+</body>
+</html>
